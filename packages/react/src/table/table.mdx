@@ -1,0 +1,139 @@
+import { Alert } from '@lanekassen/ds-react';
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as TableStories from './table.stories';
+
+<Meta of={TableStories} />
+
+# @lanekassen/ds-react/table
+
+Pre-bound components for building tables using [TanStack Table's composable tables API](https://tanstack.com/table/latest/docs/framework/react/guide/composable-tables).
+
+## Installation
+
+```bash
+pnpm add @tanstack/react-table
+```
+
+## Setup
+
+Create a table hook and helper with TanStack's `createTableHook`, and register the provided components from `@lanekassen/ds-react/table`:
+
+```tsx
+import {
+  createPaginatedRowModel,
+  createSortedRowModel,
+  createTableHook,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+} from '@tanstack/react-table';
+import { headerComponents, tableComponents } from '@lanekassen/ds-react/table';
+
+export const { useAppTable, createAppColumnHelper } = createTableHook({
+  features: tableFeatures({
+    rowSortingFeature,
+    rowPaginationFeature,
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    sortFns: {
+      alphanumeric: sortFn_alphanumeric,
+      datetime: sortFn_datetime,
+      text: sortFn_text,
+    },
+  }),
+  tableComponents,
+  headerComponents,
+});
+```
+
+<Alert data-color="warning">
+  Do not pass custom `tableContext`, `cellContext` or `headerContext` to `createTableHook`, this will break the integration with the provided components.
+</Alert>
+
+<br />
+
+Tables vary a lot in which features they need, and TanStack Table v9 only bundles the features you register. Add the features you need to the `features` object when creating the table hook.
+
+Register the sort functions you need in `sortFns`. Columns use `sortFn: 'auto'` by default, which picks `text`, `alphanumeric` or `datetime` based on the values, and falls back to `basic` (always available).
+
+Default table options for all tables, such as `enableSortingRemoval`, can be passed to `createTableHook`. Options for a specific table, such as `getRowId`, can be passed to `useAppTable`.
+
+## Usage
+
+Use the `useAppTable` hook from the `createTableHook` to get pre-configured components for easy table composition.
+
+```tsx
+import { formatCurrency } from '@lanekassen/ds-react/utils';
+
+const columnHelper = createAppColumnHelper<Payout>();
+
+const columns = columnHelper.columns([
+  columnHelper.accessor('month', { header: 'Måned' }),
+  columnHelper.accessor('amount', {
+    header: 'Beløp',
+    cell: ({ cell }) => formatCurrency(cell.getValue()),
+  }),
+]);
+
+function Payouts({ data }: { data: Payout[] }) {
+  const table = useAppTable({ columns, data });
+
+  return (
+    <table.AppTable>
+      <table.Table caption="Mine utbetalinger" />
+      <table.Pagination />
+    </table.AppTable>
+  );
+}
+```
+
+Table components must be wrapped in a `table.AppTable` component, which provides the necessary context.
+
+See full examples below.
+
+## Features
+
+The components adapt to the features you register:
+
+| Feature           | Registration              | Behavior |
+| ----------------- | ------------------------- | -------- |
+| Sorting           | `rowSortingFeature`       | Column headers get a sort button and `aria-sort`. Disable per column with `enableSorting: false`. |
+| Pagination        | `rowPaginationFeature`    | `Pagination` controls the page. The paginated row model always paginates (10 rows per page by default) — set `pageSize` in `initialState` to change this. |
+| Column visibility | `columnVisibilityFeature` | Hidden columns are not rendered by `Table`. |
+
+## Components
+
+Components are exported as `tableComponents` and `headerComponents`. Once registered, they are available on `table` and `header`.
+Render cell content inline in a column's `cell`, e.g. with the formatting functions from `@lanekassen/ds-react/utils`, or register your own `cellComponents`.
+
+### Table components
+
+| Component    | Description |
+| ------------ | ----------- |
+| `Table`      | Renders the complete table with head, body and foot. Supports `caption` and all props of the design system's `Table`. |
+| `Pagination` | Pagination controls. Renders nothing without `rowPaginationFeature` or with a single page. |
+
+### Header components
+
+| Component            | Description |
+| -------------------- | ----------- |
+| `SortableHeaderCell` | Header cell with sort button when the column can be sorted. Used by `Table`. |
+
+## Examples
+
+### Full example
+
+<Canvas of={TableStories.Full} />
+
+### Sorting
+
+<Canvas of={TableStories.Sorting} />
+
+### Manual composition
+
+Use `table.AppHeader` and `table.AppCell` with the design system's table components for full control over the markup.
+
+<Canvas of={TableStories.ManualComposition} />

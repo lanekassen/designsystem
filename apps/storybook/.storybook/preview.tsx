@@ -2,7 +2,7 @@ import "@lanekassen/ds-css";
 import "@lanekassen/ds-css/theme";
 import "./preview.css";
 
-import { Divider, List, Paragraph } from "@lanekassen/ds-react";
+import { Divider, List, Paragraph, Table } from "@lanekassen/ds-react";
 import { MDXProvider } from "@mdx-js/react";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
@@ -144,6 +144,14 @@ export default definePreview({
                     <Paragraph asChild>
                       <p {...props} className={componentStyles.paragraph} />
                     </Paragraph>
+                  ),
+                  table: (props) => (
+                    <Table
+                      {...props}
+                      data-color="neutral"
+                      border
+                      className={componentStyles.table}
+                    />
                   ),
                   hr: (props) => (
                     <Divider {...props} className={componentStyles.hr} />

@@ -23,6 +23,10 @@
       "types": "./dist/form.d.mts",
       "default": "./dist/form.mjs"
     },
+    "./table": {
+      "types": "./dist/table.d.mts",
+      "default": "./dist/table.mjs"
+    },
     "./utils": {
       "types": "./dist/utils.d.mts",
       "default": "./dist/utils.mjs"
@@ -59,6 +63,7 @@
     "@storybook/addon-docs": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@tanstack/react-form": "catalog:",
+    "@tanstack/react-table": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitest/browser-playwright": "catalog:",
@@ -75,10 +80,14 @@
   },
   "peerDependencies": {
     "@tanstack/react-form": "^1.0.0",
+    "@tanstack/react-table": "^9.0.0",
     "react": "^19.0.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-form": {
+      "optional": true
+    },
+    "@tanstack/react-table": {
       "optional": true
     }
   }
