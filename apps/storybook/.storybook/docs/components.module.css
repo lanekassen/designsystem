@@ -117,3 +117,7 @@
     }
   }
 }
+
+.table {
+  margin-bottom: var(--ds-size-6);
+}

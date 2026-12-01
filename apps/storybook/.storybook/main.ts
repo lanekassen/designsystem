@@ -1,4 +1,5 @@
 import { defineMain } from "@storybook/react-vite/node";
+import remarkGfm from "remark-gfm";
 import type { UserConfig } from "vite";
 
 const isFromDependency = (fileName: string) =>
@@ -14,7 +15,16 @@ export default defineMain({
   ],
   addons: [
     "@storybook/addon-a11y",
-    "@storybook/addon-docs",
+    {
+      name: "@storybook/addon-docs",
+      options: {
+        mdxPluginOptions: {
+          mdxCompileOptions: {
+            remarkPlugins: [remarkGfm],
+          },
+        },
+      },
+    },
     "@storybook/addon-themes",
     "@storybook/addon-vitest",
   ],

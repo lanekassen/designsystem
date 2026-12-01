@@ -6,11 +6,15 @@ import { defineConfig } from "vitest/config";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Fixed for deterministic tests across environments. Uses the users' time zone,
+// which (unlike UTC) also catches dates parsed as UTC instead of local time.
+const timeZone = "Europe/Oslo";
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   test: {
     env: {
-      TZ: "UTC", // To avoid flaky tests due to timezone differences in different environments
+      TZ: timeZone,
     },
     outputFile: {
       junit: "./test-report.xml",
@@ -53,7 +57,7 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright({}),
+            provider: playwright({ contextOptions: { timezoneId: timeZone } }),
             instances: [{ browser: "chromium" }],
           },
         },
@@ -70,7 +74,7 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright({}),
+            provider: playwright({ contextOptions: { timezoneId: timeZone } }),
             instances: [{ browser: "chromium" }],
           },
         },

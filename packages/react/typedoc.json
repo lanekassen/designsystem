@@ -14,5 +14,6 @@
   "fileExtension": ".mdx",
   "flattenOutputFiles": true,
   "excludeScopesInPaths": true,
-  "excludeNotDocumented": true
+  "excludeNotDocumented": true,
+  "parametersFormat": "table"
 }

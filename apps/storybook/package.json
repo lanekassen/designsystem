@@ -33,6 +33,7 @@
     "chromatic": "catalog:",
     "playwright": "catalog:",
     "react-docgen-typescript": "catalog:",
+    "remark-gfm": "catalog:",
     "storybook": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

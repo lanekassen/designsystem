@@ -38,6 +38,10 @@ describe("formatDateTime", () => {
     );
   });
 
+  it("treats date-only string as local midnight", () => {
+    expect(formatDateTime("2026-02-01")).toBe("01.02.2026, 00:00");
+  });
+
   it("returns invalid date as-is", () => {
     expect(formatDateTime("invalid-date")).toBe("invalid-date");
   });
