@@ -10,9 +10,19 @@
 
 @import "@digdir/designsystemet-css";
 
+@import "./components/base.css" layer(lkds.base);
 @import "./components/label.css" layer(lkds.base);
 
 @import "./components/alert.css" layer(lkds.components);
+@import "./components/avatar.css" layer(lkds.components);
+@import "./components/breadcrumbs.css" layer(lkds.components);
+@import "./components/chip.css" layer(lkds.components);
+@import "./components/details.css" layer(lkds.components);
+@import "./components/dialog.css" layer(lkds.components);
+@import "./components/file-upload.css" layer(lkds.components);
 @import "./components/list.css" layer(lkds.components);
 @import "./components/logo.css" layer(lkds.components);
+@import "./components/pagination.css" layer(lkds.components);
 @import "./components/progress.css" layer(lkds.components);
+@import "./components/suggestion.css" layer(lkds.components);
+@import "./components/validation-message.css" layer(lkds.components);
