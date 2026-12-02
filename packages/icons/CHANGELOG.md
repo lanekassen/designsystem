@@ -1,5 +1,15 @@
 # @lanekassen/ds-icons
 
+## 0.6.0
+
+### Minor Changes
+
+- a2c2fe1: **BREAKING CHANGE**: Rename `PostponeIcon` to `CalendarPostponeIcon`
+
+### Patch Changes
+
+- a2c2fe1: Update icons to match Phosphor's style, and add duotone variants
+
 ## 0.5.1
 
 ### Patch Changes
