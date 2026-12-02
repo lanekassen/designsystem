@@ -8,38 +8,26 @@ Lånekassen's icons to be used in internal and external applications.
 
 ## Getting Started
 
-Lånekassen uses [Phosphor Icons](https://phosphoricons.com/) as its icon
-library. This package contains additional icons that Phosphor does not
-offer.
+The package provides icons as React components and SVG files. Prefer using React components in React apps for consistency and ease of use.
 
-### 1. Install the packages
+### 1. Install the package
 
 ```console
-$ pnpm add @phosphor-icons/react @lanekassen/ds-icons
+$ pnpm add @lanekassen/ds-icons
 ```
 
 ### 2. Use React components
 
-Import icons from `@phosphor-icons/react/ssr` (the SSR entry point is
-recommended unless you specifically need the React context). Import Lånekassen
-icons from `@lanekassen/ds-icons`.
+Import icons from `@lanekassen/ds-icons`.
 
 ```tsx
-import { InfoIcon } from "@phosphor-icons/react/ssr";
 import { CalendarPostponeIcon, RemoveDebtIcon } from "@lanekassen/ds-icons";
 
-<InfoIcon aria-hidden />;
 <CalendarPostponeIcon aria-hidden />;
 <RemoveDebtIcon aria-label="Remove debt" />;
 ```
 
 ### 3. Or use SVG files
-
-See [Phosphor's documentation](https://github.com/phosphor-icons/core) for
-usage of their SVG icons.
-
-Lånekassen-specific icons are also available as SVG files. Prefer React
-components in React apps for consistency and ease of use.
 
 SVG files can be imported from `@lanekassen/ds-icons/svg/` and referenced with
 `<use>`. Each file has `id="icon"` on its root element.
@@ -59,8 +47,8 @@ import calendarPostponeIcon from "@lanekassen/ds-icons/svg/CalendarPostpone.svg?
 
 ### 4. Set size and color
 
-Both Phosphor icons and the icons in this package are `1em` in size and use
-`currentColor`, so set `font-size` and `color` on the icon or a parent element.
+Icons are `1em` in size and use `currentColor`, so set `font-size` and `color`
+on the icon or a parent element.
 
 ```tsx
 <span style={{ fontSize: "1.5rem", color: "var(--ds-color-accent-text-default)" }}>

@@ -10,8 +10,9 @@
 
 @import "@digdir/designsystemet-css";
 
-@import "./components/base.css" layer(lkds.base);
-@import "./components/label.css" layer(lkds.base);
+@import "./base/base.css" layer(lkds.base);
+@import "./base/icons.css" layer(lkds.base);
+@import "./base/label.css" layer(lkds.base);
 
 @import "./components/alert.css" layer(lkds.components);
 @import "./components/avatar.css" layer(lkds.components);
