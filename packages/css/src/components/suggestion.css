@@ -1,0 +1,9 @@
+.ds-search,
+.ds-suggestion {
+  --dsc-suggestion-option-checkmark-url: var(--lkds-icon-check);
+  --dsc-suggestion-search-icon-url: var(--lkds-icon-magnifying-glass);
+  --dsc-suggestion-clear-icon-url: var(--lkds-icon-x);
+  --dsc-suggestion-toggle-icon-url: var(--lkds-icon-caret-down);
+  --dsc-suggestion-create-icon-url: var(--lkds-icon-plus);
+  --dsc-suggestion-chip-icon-url: var(--lkds-icon-x);
+}

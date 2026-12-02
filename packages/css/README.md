@@ -113,3 +113,7 @@ recommended to set the following tokens:
 }
 ```
 
+## Credits
+
+Component icons are from [Phosphor Icons](https://phosphoricons.com/), licensed under the
+[MIT License](https://github.com/phosphor-icons/core/blob/main/LICENSE).

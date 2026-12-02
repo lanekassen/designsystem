@@ -3,4 +3,32 @@ import Readme from "../../../../packages/icons/README.md?raw";
 
 <Meta title="Utvikling/Icons" />
 
+# Icons
+
+## Phosphor Icons
+
+Lånekassen uses [Phosphor Icons](https://phosphoricons.com/) as its icon
+library. `@lanekassen/ds-icons`, documented below, provides additional icons
+that Phosphor does not offer.
+
+```console
+$ pnpm add @phosphor-icons/react
+```
+
+Import icons from `@phosphor-icons/react/ssr` (the SSR entry point is
+recommended unless you specifically need the React context).
+
+```tsx
+import { InfoIcon } from "@phosphor-icons/react/ssr";
+
+<InfoIcon aria-hidden />;
+```
+
+See [Phosphor's documentation](https://github.com/phosphor-icons/core) for
+usage of their SVG icons.
+
+Phosphor icons are, like the icons in `@lanekassen/ds-icons`, `1em` in size and
+use `currentColor`, so the same guidance for size, color and accessibility
+applies.
+
 <Markdown>{Readme}</Markdown>

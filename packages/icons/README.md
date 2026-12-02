@@ -8,8 +8,7 @@ Lånekassen's icons to be used in internal and external applications.
 
 ## Getting Started
 
-The package provides icons as React components and SVG files. Prefer using
-React components in React apps for consistency and ease of use.
+The package provides icons as React components and SVG files. Prefer using React components in React apps for consistency and ease of use.
 
 ### 1. Install the package
 
@@ -19,12 +18,12 @@ $ pnpm add @lanekassen/ds-icons
 
 ### 2. Use React components
 
-Import icon components from `@lanekassen/ds-icons`.
+Import icons from `@lanekassen/ds-icons`.
 
 ```tsx
-import { PostponeIcon, RemoveDebtIcon } from "@lanekassen/ds-icons";
+import { CalendarPostponeIcon, RemoveDebtIcon } from "@lanekassen/ds-icons";
 
-<PostponeIcon aria-hidden />;
+<CalendarPostponeIcon aria-hidden />;
 <RemoveDebtIcon aria-label="Remove debt" />;
 ```
 
@@ -34,10 +33,10 @@ SVG files can be imported from `@lanekassen/ds-icons/svg/` and referenced with
 `<use>`. Each file has `id="icon"` on its root element.
 
 ```tsx
-import postponeIcon from "@lanekassen/ds-icons/svg/Postpone.svg?no-inline";
+import calendarPostponeIcon from "@lanekassen/ds-icons/svg/CalendarPostpone.svg?no-inline";
 
 <svg aria-hidden width="1em" height="1em">
-  <use href={`${postponeIcon}#icon`} />
+  <use href={`${calendarPostponeIcon}#icon`} />
 </svg>;
 ```
 
@@ -53,7 +52,7 @@ on the icon or a parent element.
 
 ```tsx
 <span style={{ fontSize: "1.5rem", color: "var(--ds-color-accent-text-default)" }}>
-  <PostponeIcon aria-hidden />
+  <CalendarPostponeIcon aria-hidden />
 </span>;
 ```
 
@@ -68,12 +67,11 @@ on the icon or a parent element.
 Icons do not include a default title, because the accessible name depends on
 how the icon is used and on the language.
 
-- React components default to `role="img"`, following the same practice as
-  [Aksel icons](https://aksel.nav.no/god-praksis/artikler/tilgjengelig-ikonbruk).
-  Provide `aria-label` or `aria-labelledby` for meaningful icons, or
-  `aria-hidden="true"` for decorative icons.
-- For SVG files used with `<use>`, set `aria-hidden` on the outer `<svg>` for
-  decorative icons, or `role="img"` with `aria-label` for meaningful icons.
+- **Meaningful icons**: Set `role="img"` on the icon, following the same
+  practice as [Aksel icons](https://aksel.nav.no/god-praksis/artikler/tilgjengelig-ikonbruk).
+  Set an accessible name on the icon by providing either `aria-label` or
+  `aria-labelledby`.
+- **Decorative icons**: Set `aria-hidden="true"` on the icon.
 - Icon-only buttons must have an accessible name on the button.
 
 ## Development

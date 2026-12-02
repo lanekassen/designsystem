@@ -1,3 +1,16 @@
 .ds-alert {
   --dsc-alert-border-color: var(--ds-color-border-subtle);
+  --dsc-alert-icon-url: var(--lkds-icon-info);
+
+  &[data-color="warning"] {
+    --dsc-alert-icon-url: var(--lkds-icon-warning);
+  }
+
+  &[data-color="success"] {
+    --dsc-alert-icon-url: var(--lkds-icon-check-circle);
+  }
+
+  &[data-color="danger"] {
+    --dsc-alert-icon-url: var(--lkds-icon-x-octagon);
+  }
 }

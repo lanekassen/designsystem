@@ -1,0 +1,15 @@
+.ds-validation-message {
+  --dsc-validation-message-icon-url: var(--lkds-icon-x-octagon);
+
+  &[data-color="success"] {
+    --dsc-validation-message-icon-url: var(--lkds-icon-check-circle);
+  }
+
+  &[data-color="warning"] {
+    --dsc-validation-message-icon-url: var(--lkds-icon-warning);
+  }
+
+  &[data-color="info"] {
+    --dsc-validation-message-icon-url: var(--lkds-icon-info);
+  }
+}

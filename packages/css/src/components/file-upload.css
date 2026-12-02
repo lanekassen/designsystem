@@ -1,0 +1,4 @@
+.ds-file-upload {
+  --dsc-file-upload-icon-url: var(--lkds-icon-cloud-arrow-up);
+  --dsc-file-upload-icon-url--readonly: var(--lkds-icon-prohibit);
+}
