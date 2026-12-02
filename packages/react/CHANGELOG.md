@@ -1,5 +1,13 @@
 # @lanekassen/ds-react
 
+## 0.6.0
+
+### Patch Changes
+
+- 76510bc: Utils: `formatDate` and `formatDateTime` treat date-only strings (`YYYY-MM-DD`) as local dates instead of UTC
+- 76510bc: Table: add pre-bound table components
+- d6f1f49: Utils: add `validateFodselsnummer` for validating Norwegian national identity numbers and D-numbers
+
 ## 0.5.1
 
 ### Patch Changes

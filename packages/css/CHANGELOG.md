@@ -1,5 +1,11 @@
 # @lanekassen/ds-css
 
+## 0.6.0
+
+### Patch Changes
+
+- a2c2fe1: Icons: replace bundled icons with Phosphor Icons
+
 ## 0.5.1
 
 ### Patch Changes
