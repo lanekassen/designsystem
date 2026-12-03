@@ -26,4 +26,5 @@
 @import "./components/pagination.css" layer(lkds.components);
 @import "./components/progress.css" layer(lkds.components);
 @import "./components/suggestion.css" layer(lkds.components);
+@import "./components/table.css" layer(lkds.components);
 @import "./components/validation-message.css" layer(lkds.components);

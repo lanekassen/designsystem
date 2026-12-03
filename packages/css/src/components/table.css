@@ -1,0 +1,15 @@
+.ds-table {
+  & > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    &[data-align="start"] {
+      text-align: start;
+    }
+
+    &[data-align="center"] {
+      text-align: center;
+    }
+
+    &[data-align="end"] {
+      text-align: end;
+    }
+  }
+}

@@ -4,13 +4,17 @@ import {
   type rowPaginationFeature,
   type rowSortingFeature,
 } from "@tanstack/react-table";
+import type { columnAlignmentPlugin } from "./plugins/column-alignment-plugin";
+import type { rowHeaderPlugin } from "./plugins/row-header-plugin";
 
 /**
  * Features our components support. Consumers may register any subset,
  * so components must check `table.options.features` before using a feature's API.
  */
-type SupportedFeatures = {
+export type SupportedFeatures = {
+  columnAlignmentPlugin: typeof columnAlignmentPlugin;
   columnVisibilityFeature: typeof columnVisibilityFeature;
+  rowHeaderPlugin: typeof rowHeaderPlugin;
   rowPaginationFeature: typeof rowPaginationFeature;
   rowSortingFeature: typeof rowSortingFeature;
 };

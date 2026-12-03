@@ -12,7 +12,12 @@ import {
 import preview from "../../../../apps/storybook/.storybook/preview";
 import { Table, TableBody, TableCell, TableHead, TableRow, Tag } from "../";
 import { formatCurrency, formatDate } from "../utils";
-import { headerComponents, tableComponents } from "./";
+import {
+  columnAlignmentPlugin,
+  headerComponents,
+  rowHeaderPlugin,
+  tableComponents,
+} from "./";
 
 const meta = preview.meta({
   title: "Utvikling/React/Table",
@@ -108,6 +113,8 @@ const payouts: Payout[] = [
 
 const { useAppTable, createAppColumnHelper } = createTableHook({
   features: tableFeatures({
+    columnAlignmentPlugin,
+    rowHeaderPlugin,
     rowSortingFeature,
     rowPaginationFeature,
     sortedRowModel: createSortedRowModel(),
@@ -125,7 +132,11 @@ const { useAppTable, createAppColumnHelper } = createTableHook({
 const columnHelper = createAppColumnHelper<Payout>();
 
 const columns = columnHelper.columns([
-  columnHelper.accessor("month", { header: "Måned", footer: "Sum" }),
+  columnHelper.accessor("month", {
+    header: "Måned",
+    footer: "Sum",
+    rowHeader: true,
+  }),
   columnHelper.accessor("date", {
     header: "Utbetalingsdato",
     cell: ({ cell }) => formatDate(cell.getValue()),
@@ -141,6 +152,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("amount", {
     header: "Beløp",
+    align: "end",
     cell: ({ cell }) => formatCurrency(cell.getValue()),
     footer: ({ table }) =>
       formatCurrency(
