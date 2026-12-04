@@ -1,5 +1,11 @@
 # @lanekassen/ds-css
 
+## 0.6.1
+
+### Patch Changes
+
+- b67cc54: Table: add support for `data-align="start | center | end"` on table cells
+
 ## 0.6.0
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @lanekassen/ds-react
 
+## 0.6.1
+
+### Patch Changes
+
+- b67cc54: Table: merge placeholder headers in grouped columns into one header spanning rows, no longer rendering empty sort buttons
+- b67cc54: Table: add plugins `columnAlignmentPlugin` and `rowHeaderPlugin` for column alignment and assigning row headers, and `tablePlugins` to register all of them at once
+- b67cc54: Table: add support for `data-align="start | center | end"` on table cells
+
 ## 0.6.0
 
 ### Patch Changes
