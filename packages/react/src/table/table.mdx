@@ -16,7 +16,7 @@ pnpm add @tanstack/react-table
 
 ## Setup
 
-Create a table hook and helper with TanStack's `createTableHook`, and register the provided components from `@lanekassen/ds-react/table`:
+Create a table hook and helper with TanStack's `createTableHook`, and register the provided plugins and components from `@lanekassen/ds-react/table`:
 
 ```tsx
 import {
@@ -30,10 +30,15 @@ import {
   sortFn_text,
   tableFeatures,
 } from '@tanstack/react-table';
-import { headerComponents, tableComponents } from '@lanekassen/ds-react/table';
+import {
+  headerComponents,
+  tableComponents,
+  tablePlugins,
+} from '@lanekassen/ds-react/table';
 
 export const { useAppTable, createAppColumnHelper } = createTableHook({
   features: tableFeatures({
+    ...tablePlugins,
     rowSortingFeature,
     rowPaginationFeature,
     sortedRowModel: createSortedRowModel(),
@@ -103,6 +108,30 @@ The components adapt to the features you register:
 | Sorting           | `rowSortingFeature`       | Column headers get a sort button and `aria-sort`. Disable per column with `enableSorting: false`. |
 | Pagination        | `rowPaginationFeature`    | `Pagination` controls the page. The paginated row model always paginates (10 rows per page by default) — set `pageSize` in `initialState` to change this. |
 | Column visibility | `columnVisibilityFeature` | Hidden columns are not rendered by `Table`. |
+| Column alignment  | `columnAlignmentPlugin`\* | Adds the `align` column option, see [Column alignment](#column-alignment). |
+| Row headers       | `rowHeaderPlugin`\*       | Adds the `rowHeader` column option, see [Row headers](#row-headers). |
+
+\* Custom plugins are imported from `@lanekassen/ds-react/table` and registered the same way as built-in features. Spread `tablePlugins` to register all of them, as in [Setup](#setup).
+
+### Column alignment
+
+| Option  | Default | Description |
+| ------- | ------- | ----------- |
+| `align` | –       | Alignment of the column's header, body and footer cells: `'start'`, `'center'` or `'end'`. Set `'end'` on numeric columns, e.g. amounts, and `'center'` on short values such as icons. When unset, cells keep the table's default alignment. |
+
+```tsx
+columnHelper.accessor('amount', { header: 'Beløp', align: 'end' }),
+```
+
+### Row headers
+
+| Option      | Default | Description |
+| ----------- | ------- | ----------- |
+| `rowHeader` | `false` | Renders the column's body and footer cells as row headers (`<th scope="row">`). Use it for the column that identifies each row, e.g. a name or date, so screen readers announce it with every cell in the row. |
+
+```tsx
+columnHelper.accessor('month', { header: 'Måned', rowHeader: true }),
+```
 
 ## Components
 
@@ -115,6 +144,8 @@ Render cell content inline in a column's `cell`, e.g. with the formatting functi
 | ------------ | ----------- |
 | `Table`      | Renders the complete table with head, body and foot. Supports `caption` and all props of the design system's `Table`. |
 | `Pagination` | Pagination controls. Renders nothing without `rowPaginationFeature` or with a single page. |
+
+Grouped columns (`columnHelper.group`) are supported. A column that is not part of a group gets a single header cell spanning all header rows.
 
 ### Header components
 

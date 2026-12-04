@@ -59,21 +59,15 @@ export const Default = meta.story({
 
 export const Numbers = meta.story({
   render: (args) => (
-    <Table
-      style={{
-        tableLayout: "fixed",
-        fontVariantNumeric: "tabular-nums",
-      }}
-      {...args}
-    >
+    <Table style={{ tableLayout: "fixed" }} {...args}>
       <caption>Antall søknader per måned</caption>
       <Table.Head>
         <Table.Row>
           <Table.HeaderCell scope="col">Måned</Table.HeaderCell>
-          <Table.HeaderCell scope="col" style={{ textAlign: "right" }}>
+          <Table.HeaderCell scope="col" data-align="end">
             2023
           </Table.HeaderCell>
-          <Table.HeaderCell scope="col" style={{ textAlign: "right" }}>
+          <Table.HeaderCell scope="col" data-align="end">
             2024
           </Table.HeaderCell>
         </Table.Row>
@@ -81,18 +75,18 @@ export const Numbers = meta.story({
       <Table.Body>
         <Table.Row>
           <Table.HeaderCell scope="row">Januar</Table.HeaderCell>
-          <Table.Cell style={{ textAlign: "right" }}>1 230</Table.Cell>
-          <Table.Cell style={{ textAlign: "right" }}>1 450</Table.Cell>
+          <Table.Cell data-align="end">1 230</Table.Cell>
+          <Table.Cell data-align="end">1 450</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.HeaderCell scope="row">Februar</Table.HeaderCell>
-          <Table.Cell style={{ textAlign: "right" }}>980</Table.Cell>
-          <Table.Cell style={{ textAlign: "right" }}>1 120</Table.Cell>
+          <Table.Cell data-align="end">980</Table.Cell>
+          <Table.Cell data-align="end">1 120</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.HeaderCell scope="row">Mars</Table.HeaderCell>
-          <Table.Cell style={{ textAlign: "right" }}>1 150</Table.Cell>
-          <Table.Cell style={{ textAlign: "right" }}>1 300</Table.Cell>
+          <Table.Cell data-align="end">1 150</Table.Cell>
+          <Table.Cell data-align="end">1 300</Table.Cell>
         </Table.Row>
       </Table.Body>
     </Table>

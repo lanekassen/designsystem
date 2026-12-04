@@ -6,8 +6,11 @@ import {
   TableCell,
   TableFoot,
   TableHead,
+  TableHeaderCell,
   TableRow,
 } from "../../";
+import { getColumnAlign } from "../plugins/column-alignment-plugin";
+import { getIsRowHeader } from "../plugins/row-header-plugin";
 import { useTableContext } from "../table-context";
 import SortableHeaderCell from "./sortable-header-cell";
 
@@ -68,11 +71,21 @@ function TableContent({ caption, ...rest }: TableProps) {
             {(hasVisibility ? row.getVisibleCells() : row.getAllCells()).map(
               (cell) => (
                 <table.AppCell cell={cell} key={cell.id}>
-                  {(c) => (
-                    <TableCell>
-                      <c.FlexRender />
-                    </TableCell>
-                  )}
+                  {(c) => {
+                    const align = getColumnAlign(c.column);
+                    if (getIsRowHeader(c.column)) {
+                      return (
+                        <TableHeaderCell scope="row" data-align={align}>
+                          <c.FlexRender />
+                        </TableHeaderCell>
+                      );
+                    }
+                    return (
+                      <TableCell data-align={align}>
+                        <c.FlexRender />
+                      </TableCell>
+                    );
+                  }}
                 </table.AppCell>
               ),
             )}
@@ -86,11 +99,29 @@ function TableContent({ caption, ...rest }: TableProps) {
             <TableRow key={footerGroup.id}>
               {footerGroup.headers.map((footer) => (
                 <table.AppFooter header={footer} key={footer.id}>
-                  {(f) => (
-                    <TableCell colSpan={f.colSpan}>
-                      {f.isPlaceholder ? null : <f.FlexRender />}
-                    </TableCell>
-                  )}
+                  {(f) => {
+                    const colSpan = f.colSpan > 1 ? f.colSpan : undefined;
+                    if (f.isPlaceholder) {
+                      return <TableCell colSpan={colSpan} />;
+                    }
+                    const align = getColumnAlign(f.column);
+                    if (getIsRowHeader(f.column)) {
+                      return (
+                        <TableHeaderCell
+                          scope="row"
+                          colSpan={colSpan}
+                          data-align={align}
+                        >
+                          <f.FlexRender />
+                        </TableHeaderCell>
+                      );
+                    }
+                    return (
+                      <TableCell colSpan={colSpan} data-align={align}>
+                        <f.FlexRender />
+                      </TableCell>
+                    );
+                  }}
                 </table.AppFooter>
               ))}
             </TableRow>
