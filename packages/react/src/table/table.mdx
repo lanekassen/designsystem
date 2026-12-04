@@ -16,7 +16,7 @@ pnpm add @tanstack/react-table
 
 ## Setup
 
-Create a table hook and helper with TanStack's `createTableHook`, and register the provided components from `@lanekassen/ds-react/table`:
+Create a table hook and helper with TanStack's `createTableHook`, and register the provided plugins and components from `@lanekassen/ds-react/table`:
 
 ```tsx
 import {
@@ -30,10 +30,15 @@ import {
   sortFn_text,
   tableFeatures,
 } from '@tanstack/react-table';
-import { headerComponents, tableComponents } from '@lanekassen/ds-react/table';
+import {
+  headerComponents,
+  tableComponents,
+  tablePlugins,
+} from '@lanekassen/ds-react/table';
 
 export const { useAppTable, createAppColumnHelper } = createTableHook({
   features: tableFeatures({
+    ...tablePlugins,
     rowSortingFeature,
     rowPaginationFeature,
     sortedRowModel: createSortedRowModel(),
@@ -106,7 +111,7 @@ The components adapt to the features you register:
 | Column alignment  | `columnAlignmentPlugin`\* | Adds the `align` column option, see [Column alignment](#column-alignment). |
 | Row headers       | `rowHeaderPlugin`\*       | Adds the `rowHeader` column option, see [Row headers](#row-headers). |
 
-\* Custom plugins are imported from `@lanekassen/ds-react/table` and registered the same way as built-in features.
+\* Custom plugins are imported from `@lanekassen/ds-react/table` and registered the same way as built-in features. Spread `tablePlugins` to register all of them, as in [Setup](#setup).
 
 ### Column alignment
 

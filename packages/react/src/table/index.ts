@@ -8,4 +8,4 @@
 
 export { columnAlignmentPlugin } from "./plugins/column-alignment-plugin";
 export { rowHeaderPlugin } from "./plugins/row-header-plugin";
-export { headerComponents, tableComponents } from "./table";
+export { headerComponents, tableComponents, tablePlugins } from "./table";

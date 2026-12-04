@@ -16,6 +16,7 @@ import {
   headerComponents,
   rowHeaderPlugin,
   tableComponents,
+  tablePlugins,
 } from ".";
 
 type Person = { name: string; salary: number };
@@ -52,8 +53,7 @@ const withoutFeatures = createTableHook({
 
 const withPlugins = createTableHook({
   features: tableFeatures({
-    columnAlignmentPlugin,
-    rowHeaderPlugin,
+    ...tablePlugins,
     rowSortingFeature,
     sortedRowModel: createSortedRowModel(),
     sortFns: { text: sortFn_text },

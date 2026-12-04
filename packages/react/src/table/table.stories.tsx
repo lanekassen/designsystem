@@ -12,12 +12,7 @@ import {
 import preview from "../../../../apps/storybook/.storybook/preview";
 import { Table, TableBody, TableCell, TableHead, TableRow, Tag } from "../";
 import { formatCurrency, formatDate } from "../utils";
-import {
-  columnAlignmentPlugin,
-  headerComponents,
-  rowHeaderPlugin,
-  tableComponents,
-} from "./";
+import { headerComponents, tableComponents, tablePlugins } from "./";
 
 const meta = preview.meta({
   title: "Utvikling/React/Table",
@@ -113,8 +108,7 @@ const payouts: Payout[] = [
 
 const { useAppTable, createAppColumnHelper } = createTableHook({
   features: tableFeatures({
-    columnAlignmentPlugin,
-    rowHeaderPlugin,
+    ...tablePlugins,
     rowSortingFeature,
     rowPaginationFeature,
     sortedRowModel: createSortedRowModel(),
