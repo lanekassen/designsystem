@@ -1,5 +1,11 @@
 # @lanekassen/ds-icons
 
+## 0.6.2
+
+### Patch Changes
+
+- d12cd48: Update non-major dependencies
+
 ## 0.6.1
 
 No changes in this release.
