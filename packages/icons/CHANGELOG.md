@@ -1,5 +1,11 @@
 # @lanekassen/ds-icons
 
+## 0.6.3
+
+### Patch Changes
+
+- 9a142c3: Update non-major dependencies
+
 ## 0.6.2
 
 ### Patch Changes
