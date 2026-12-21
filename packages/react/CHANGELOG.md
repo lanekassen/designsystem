@@ -1,5 +1,12 @@
 # @lanekassen/ds-react
 
+## 0.6.3
+
+### Patch Changes
+
+- 9a142c3: Update non-major dependencies
+- 9a142c3: Update `@digdir/*` to v1.26.0 ([changelog](https://github.com/digdir/designsystemet/releases/tag/v1.26.0))
+
 ## 0.6.2
 
 ### Patch Changes
