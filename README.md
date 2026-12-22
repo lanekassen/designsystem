@@ -1,16 +1,20 @@
 # Lånekassen designsystem
 
-This is [Norwegian State Educational Loan
-Fund](https://lanekassen.no/en-US/)'s design system used for various
-applications internally and externally.
+This repository contains the design system of
+[Lånekassen](https://lanekassen.no/en-US/) (the Norwegian State Educational
+Loan Fund): design tokens, CSS, React components and icons for building
+consistent and accessible services.
 
-> [!WARNING]
-> This package is in it's early stages of development. While it works
-> and can be used, there are no guarantees made for API stability.
+> [!NOTE]
+> The packages are ready for use, but have not yet reached v1. Until then,
+> **minor** releases (`0.x.0`) may contain breaking changes, while **patch**
+> releases (`0.x.y`) contain new features and bugfixes.
 
 ## License
 
 The source code in this repository is licensed under the MIT License.
+Some packages include third-party code under their own licenses; see the
+Credits section in the package READMEs.
 
 ## Trademark and brand assets
 

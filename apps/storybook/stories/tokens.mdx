@@ -1,14 +1,33 @@
 import { Divider } from '@lanekassen/ds-react';
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Wide } from '../.storybook/docs/components';
-import { Colors } from './tokens';
+import { BorderRadii, Colors, Sizes } from './tokens';
 
-<Meta title="Tokens" />
+<Meta title="Designsystem/Tokens" />
 
 # Tokens
 
-Design tokens styrer blant annet farger, størrelser og avstander på tvers av kode og Figma.
+> Design tokens styrer blant annet farger, størrelser og avstander på tvers av kode og Figma.
+
+Tokens er tilgjengelige som CSS-variabler og utility-klasser ved bruk av Tailwind. Se [Utvikling/CSS](/docs/utvikling-css--docs) for oppsett.
 
 ## Farger
 
+Vi benytter semantiske farge-tokens, for å knytte farger til meningsfulle roller i brukergrensesnittet, i stedet for spesifikke fargetoner. Dette gir skalerbarhet, enklere vedlikehold, bedre tilgjengelighet og fleksibilitet.
+
+- Bruk tokens uten spesifisert farge-palett - f.eks. `--ds-color-BRUKSOMRÅDE-VARIANT`
+- Sett heller fargepalett med attributten `data-color="NAVN"` - da arves paletten
+- Bruk kun `text-*` og `base-contrast-*` på tekst/ikoner - da er kontrastkrav ivaretatt
+- Unngå å blande farger fra ulike paletter for å ivarta kontrastkrav og dark mode
+
 <Wide><Colors /></Wide>
+
+## Størrelser og avstander
+
+Størrelsestokens brukes til avstander som `padding`, `margin` og `gap`, og til faste størrelser som høyde og bredde. Disse tar utgangspunkt i gjeldende `font-size`, som igjen påvirkes av skjermstørrelse. Verdiene skaleres med størrelsesmodus (`data-size="sm" | "md" | "lg"`). Verdiene under viser standardmodus (`md`).
+
+<Sizes />
+
+## Border radius
+
+<BorderRadii />

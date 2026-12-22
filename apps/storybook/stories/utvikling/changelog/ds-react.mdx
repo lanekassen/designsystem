@@ -1,6 +1,7 @@
-import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import ChangeLog from "../../../../../packages/react/CHANGELOG.md?raw";
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocsMarkdown } from '../../../.storybook/docs/mdx-components';
+import changelog from "../../../../../packages/react/CHANGELOG.md?raw";
 
 <Meta title="Utvikling/Changelog/React" />
 
-<Markdown>{ChangeLog}</Markdown>
+<DocsMarkdown>{changelog}</DocsMarkdown>

@@ -1,34 +1,31 @@
 # @lanekassen/ds-react
 
-Lånekassen's React components to be used in internal and external React applications.
+React components for Lånekassen's design system.
 
-> [!WARNING]
-> This package is in it's early stages of development. While it works
-> and can be used, there are no guarantees made for API stability.
+> [!NOTE]
+> This package is ready for use, but has not yet reached v1. Until then,
+> **minor** releases (`0.x.0`) may contain breaking changes, while **patch**
+> releases (`0.x.y`) contain new features and bugfixes. Check the
+> changelog before upgrading to a new minor version.
 
 ## Getting Started
 
-This package is intended to be used for single page applications as well as server side rendered applications. Most commonly used with [vite](https://vite.dev/).
+The package works in both single-page and server-rendered applications. The
+imports below require a bundler that resolves imports from `node_modules`, such
+as [Vite](https://vite.dev/).
 
 ### 1. Install the packages
 
-Most apps should need both packages, but depending on your needs they can be swapped in and out.
+The components are styled by `@lanekassen/ds-css`, so install both packages.
 
 ```console
-$ pnpm add @lanekassen/ds-react @lanekassen/ds-css
+pnpm add @lanekassen/ds-react @lanekassen/ds-css
 ```
 
-### 2. Import JavaScript
+### 2. Import CSS
 
-Import React components from `@lanekassen/ds-react`.
-
-```js
-import { Button } from "@lanekassen/ds-react";
-```
-
-### 3. Import CSS
-
-CSS can be imported through Javascript
+Import the component styles and the Lånekassen theme once, at the root of your
+application. This can be done through JavaScript
 
 ```js
 import "@lanekassen/ds-css";
@@ -40,4 +37,36 @@ Or CSS
 ```css
 @import "@lanekassen/ds-css";
 @import "@lanekassen/ds-css/theme";
+```
+
+### 3. Set up the font
+
+Lånekassen uses [Nunito Sans](https://fonts.google.com/specimen/Nunito+Sans),
+which is not included in the package. Self-host it with Fontsource, so the
+font is served from your own application instead of a third party. Follow [Fontsource's installation guide for Nunito Sans](https://fontsource.org/fonts/nunito-sans/use?tab=web).
+
+### 4. Use the components
+
+```tsx
+import { Button } from "@lanekassen/ds-react";
+
+<Button variant="secondary">Button</Button>;
+```
+
+## Additional modules
+
+Besides the components, the package includes modules for forms, tables and
+utilities.
+
+| Module | Contents | Requires |
+| --- | --- | --- |
+| [`@lanekassen/ds-react/form`](https://design.lanekassen.no/?path=/docs/utvikling-react-form--docs) | Pre-bound form components built on [TanStack Form](https://tanstack.com/form/latest) | `@tanstack/react-form` |
+| [`@lanekassen/ds-react/table`](https://design.lanekassen.no/?path=/docs/utvikling-react-table--docs) | Pre-bound table components built on [TanStack Table](https://tanstack.com/table/latest) | `@tanstack/react-table` |
+| [`@lanekassen/ds-react/utils`](https://design.lanekassen.no/?path=/docs/utvikling-react-utils--docs) | Formatting and validation of dates, amounts, account numbers and national identity numbers | – |
+
+The TanStack packages are optional peer dependencies, so install the ones you
+use:
+
+```console
+pnpm add @tanstack/react-form @tanstack/react-table
 ```

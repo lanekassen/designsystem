@@ -1,12 +1,50 @@
-import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import { Alert } from '@lanekassen/ds-react';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Alert, Card, Heading, Paragraph } from '@lanekassen/ds-react';
+import { StorybookLink } from '../.storybook/docs/components';
 
 <Meta title='Introduksjon' />
 
 # Lånekassen designsystem
 
-Designsystemet skal sikre konsistente, tilgjengelige og effektive brukeropplevelser på tvers av tjenester og team i Lånekassen.
+> Designsystemet skal sikre konsistente, tilgjengelige og effektive brukeropplevelser på tvers av tjenester og team i Lånekassen.
 
-<Alert>
-  **Merk:** Designsystemet er under kontinuerlig utvikling. Vi setter pris på tilbakemeldinger og forslag til forbedringer.
+Det er laget for designere, utviklere og innholdsprodusenter som jobber med Lånekassens tjenester.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: 'var(--ds-size-4)' }}>
+  <Card data-color="neutral">
+    <Heading level={2} data-size="xs">
+      <StorybookLink href="/docs/stil-og-tone-farger--docs">Stil og tone</StorybookLink>
+    </Heading>
+    <Paragraph>Farger, typografi, logo, ikoner, illustrasjoner, bilder og hvordan vi skriver.</Paragraph>
+  </Card>
+  <Card data-color="neutral">
+    <Heading level={2} data-size="xs">
+      <StorybookLink href="/docs/designsystem-tokens--docs">Tokens</StorybookLink>
+    </Heading>
+    <Paragraph>Farger, størrelser og avstander som deles mellom kode og Figma.</Paragraph>
+  </Card>
+  <Card data-color="neutral">
+    <Heading level={2} data-size="xs">
+      <StorybookLink href="/docs/designsystem-alert--docs">Komponenter</StorybookLink>
+    </Heading>
+    <Paragraph>Eksempler og retningslinjer for bruk av komponentene.</Paragraph>
+  </Card>
+  <Card data-color="neutral">
+    <Heading level={2} data-size="xs">
+      <StorybookLink href="/docs/utvikling-introduction--docs">Utvikling</StorybookLink>
+    </Heading>
+    <Paragraph>Installasjon og bruk av pakkene, endringslogg og hvordan du bidrar.</Paragraph>
+  </Card>
+</div>
+
+## Status
+
+<Alert data-color="info">
+  Designsystemet er klart til bruk, men har ennå ikke nådd versjon 1. Fram til da kan **minor**-versjoner (`0.x.0`) inneholde endringer som ikke er bakoverkompatible, mens **patch**-versjoner (`0.x.y`) inneholder ny funksjonalitet og feilrettinger. Les endringsloggen før du oppgraderer til en ny minor-versjon.
 </Alert>
+
+Designsystemet er under kontinuerlig utvikling, og vi setter pris på tilbakemeldinger og forslag til forbedringer. Ta kontakt i [Designsystem-kanalen](https://teams.microsoft.com/l/channel/19%3A952d723d63504d578f1ae0badeb90e2b%40thread.tacv2/Designsystemet%20-%20teknisk?groupId=952664fb-3e68-45d9-afa1-7bad0b1b35be&tenantId=d248b7d3-b074-4178-91b4-719af584183a) i Teams.
+
+## Bygger på Designsystemet
+
+Lånekassens designsystem bygger på [Designsystemet](https://designsystemet.no/). Komponentene og tokens er tilpasset Lånekassen, mens mye av den grunnleggende dokumentasjonen for komponentene finnes på designsystemet.no.

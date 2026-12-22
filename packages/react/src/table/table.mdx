@@ -58,8 +58,6 @@ export const { useAppTable, createAppColumnHelper } = createTableHook({
   Do not pass custom `tableContext`, `cellContext` or `headerContext` to `createTableHook`, this will break the integration with the provided components.
 </Alert>
 
-<br />
-
 Tables vary a lot in which features they need, and TanStack Table v9 only bundles the features you register. Add the features you need to the `features` object when creating the table hook.
 
 Register the sort functions you need in `sortFns`. Columns use `sortFn: 'auto'` by default, which picks `text`, `alphanumeric` or `datetime` based on the values, and falls back to `basic` (always available).
