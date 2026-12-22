@@ -1,5 +1,6 @@
-import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import Readme from "../../../../packages/icons/README.md?raw";
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocsMarkdown } from '../../.storybook/docs/mdx-components';
+import readme from "../../../../packages/icons/README.md?raw";
 
 <Meta title="Utvikling/Icons" />
 
@@ -12,7 +13,7 @@ library. `@lanekassen/ds-icons`, documented below, provides additional icons
 that Phosphor does not offer.
 
 ```console
-$ pnpm add @phosphor-icons/react
+pnpm add @phosphor-icons/react
 ```
 
 Import icons from `@phosphor-icons/react/ssr` (the SSR entry point is
@@ -31,4 +32,4 @@ Phosphor icons are, like the icons in `@lanekassen/ds-icons`, `1em` in size and
 use `currentColor`, so the same guidance for size, color and accessibility
 applies.
 
-<Markdown>{Readme}</Markdown>
+<DocsMarkdown headingOffset={1}>{readme}</DocsMarkdown>

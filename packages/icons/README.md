@@ -1,10 +1,12 @@
 # @lanekassen/ds-icons
 
-Lånekassen's icons to be used in internal and external applications.
+Lånekassen's custom icons, complementing [Phosphor Icons](https://phosphoricons.com/), as React components and SVG files.
 
-> [!WARNING]
-> This package is in it's early stages of development. While it works
-> and can be used, there are no guarantees made for API stability.
+> [!NOTE]
+> This package is ready for use, but has not yet reached v1. Until then,
+> **minor** releases (`0.x.0`) may contain breaking changes, while **patch**
+> releases (`0.x.y`) contain new features and bugfixes. Check the
+> changelog before upgrading to a new minor version.
 
 ## Getting Started
 
@@ -13,7 +15,7 @@ The package provides icons as React components and SVG files. Prefer using React
 ### 1. Install the package
 
 ```console
-$ pnpm add @lanekassen/ds-icons
+pnpm add @lanekassen/ds-icons
 ```
 
 ### 2. Use React components
@@ -80,7 +82,7 @@ Export icons from Figma as SVG and add them to `svg/` using PascalCase
 filenames, for example `RemoveDebt.svg`. Then generate the React components:
 
 ```console
-$ pnpm --filter @lanekassen/ds-icons generate
+pnpm --filter @lanekassen/ds-icons generate
 ```
 
 Commit both the SVG files and the generated files in `src/generated/`. Do not

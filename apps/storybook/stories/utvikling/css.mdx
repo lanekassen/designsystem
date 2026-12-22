@@ -1,6 +1,7 @@
-import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import Readme from "../../../../packages/css/README.md?raw";
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocsMarkdown } from '../../.storybook/docs/mdx-components';
+import readme from "../../../../packages/css/README.md?raw";
 
 <Meta title="Utvikling/CSS" />
 
-<Markdown>{Readme}</Markdown>
+<DocsMarkdown>{readme}</DocsMarkdown>

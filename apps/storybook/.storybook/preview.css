@@ -21,17 +21,53 @@ html {
   padding-bottom: 200px; /* Space for scroll */
 }
 
+/*
+ * Vertical rhythm for top-level docs content, including content rendered by
+ * <DocsMarkdown>. Overrides Storybook's own block margins, so spacing is the
+ * same regardless of which element follows a heading.
+ */
+:is(.sbdocs-content.sbdocs-content, .sbdocs-content .docs-markdown) {
+  /* Skip empty anchors inserted by Storybook (e.g. <Meta of>); :where keeps specificity at 0 */
+  & > :where(:not(.sb-anchor:empty)) {
+    margin-block: 0 var(--ds-size-6);
+  }
+  & > p:has(+ :is(ul, ol)) {
+    margin-bottom: var(--ds-size-2);
+  }
+  & > h1 {
+    margin-bottom: var(--ds-size-4);
+  }
+  & > :is(h2, h3, h4, h5, h6) {
+    margin-bottom: var(--ds-size-3);
+  }
+  & > h2 {
+    margin-top: var(--ds-size-12);
+  }
+  & > h3 {
+    margin-top: var(--ds-size-8);
+  }
+  & > :is(h4, h5, h6) {
+    margin-top: var(--ds-size-6);
+  }
+  & > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 /* Blockquote */
-.sbdocs-content blockquote:not(.ds-alert) {
+.sbdocs-content blockquote {
   margin-inline: 0;
 }
 
-/* Code */
-.sbdocs-content.sbdocs-content code {
-  font-size: var(--ds-font-size-3);
+/* Inline code, styled the same in MDX and <DocsMarkdown> */
+.sbdocs-content.sbdocs-content :not(pre) > code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.875em;
   color: var(--ds-color-neutral-text-default);
-  border-color: var(--ds-color-border-subtle);
   background: var(--ds-color-background-tinted);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-sm);
+  padding: 0.1em 0.35em;
   display: inline;
   white-space: normal;
 }

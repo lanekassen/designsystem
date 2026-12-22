@@ -2,7 +2,6 @@ import "@lanekassen/ds-css";
 import "@lanekassen/ds-css/theme";
 import "./preview.css";
 
-import { Divider, List, Paragraph, Table } from "@lanekassen/ds-react";
 import { MDXProvider } from "@mdx-js/react";
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
@@ -14,9 +13,8 @@ import {
 import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { definePreview, type ReactRenderer } from "@storybook/react-vite";
 import { useEffect, useRef } from "react";
-import { HeadingSelfLink, StorybookLink } from "./docs/components";
-import componentStyles from "./docs/components.module.css";
 import { customStylesDecorator } from "./docs/decorator";
+import { mdxComponents } from "./docs/mdx-components";
 import { theme } from "./theme";
 
 const defaultTheme = "light";
@@ -44,10 +42,10 @@ export default definePreview({
           "Introduksjon",
           "Stil og tone",
           "Designsystem",
-          "Tokens",
+          ["Tokens", "*"],
           "Komponenter",
           "Utvikling",
-          ["Changelog", "Introduction"],
+          ["Introduction", "*"],
         ],
       },
     },
@@ -101,75 +99,7 @@ export default definePreview({
         return (
           <div ref={container}>
             <Unstyled>
-              <MDXProvider
-                components={{
-                  h1: (props) => (
-                    <HeadingSelfLink
-                      {...props}
-                      className={componentStyles.heading}
-                      data-size="xl"
-                    />
-                  ),
-                  h2: (props) => (
-                    <HeadingSelfLink
-                      {...props}
-                      className={componentStyles.heading}
-                      data-size="lg"
-                    />
-                  ),
-                  h3: (props) => (
-                    <HeadingSelfLink
-                      {...props}
-                      className={componentStyles.heading}
-                      data-size="md"
-                    />
-                  ),
-                  h4: (props) => (
-                    <HeadingSelfLink
-                      {...props}
-                      className={componentStyles.heading}
-                      data-size="sm"
-                    />
-                  ),
-                  ol: (props) => (
-                    <List.Ordered {...props} className={componentStyles.list} />
-                  ),
-                  ul: (props) => (
-                    <List.Unordered
-                      {...props}
-                      className={componentStyles.list}
-                    />
-                  ),
-                  p: (props) => (
-                    <Paragraph asChild>
-                      <p {...props} className={componentStyles.paragraph} />
-                    </Paragraph>
-                  ),
-                  table: (props) => (
-                    <Table
-                      {...props}
-                      data-color="neutral"
-                      border
-                      className={componentStyles.table}
-                    />
-                  ),
-                  hr: (props) => (
-                    <Divider {...props} className={componentStyles.hr} />
-                  ),
-                  blockquote: (props) => (
-                    <blockquote
-                      {...props}
-                      className={componentStyles.ingress}
-                    />
-                  ),
-                  a: (props) => (
-                    <StorybookLink
-                      {...props}
-                      className={componentStyles.link}
-                    />
-                  ),
-                }}
-              >
+              <MDXProvider components={mdxComponents}>
                 <DocsContainer {...props} />
               </MDXProvider>
             </Unstyled>
