@@ -1,5 +1,11 @@
 # @lanekassen/ds-icons
 
+## 0.6.4
+
+### Patch Changes
+
+- c02dc78: Type declarations are now generated with TypeScript 7. The exported API is unchanged. Declaration maps (`.d.mts.map`) are no longer published, since they pointed to unpublished source files.
+
 ## 0.6.3
 
 ### Patch Changes
