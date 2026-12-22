@@ -1,14 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist/out-tsc",
-    "tsBuildInfoFile": "dist/out-tsc/tsconfig.tsbuildinfo",
-
+    "tsBuildInfoFile": "node_modules/.cache/tsc/storybook.tsbuildinfo",
     "types": ["vite/client"]
   },
-  "references": [
-    { "path": "../../packages/icons/tsconfig.json" },
-    { "path": "../../packages/react/tsconfig.json" }
-  ],
   "include": [".storybook/**/*", "stories/**/*"]
 }

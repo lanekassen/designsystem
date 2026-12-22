@@ -1,10 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": ".",
-    "outDir": ".typescript-cache",
-
-    "types": ["@lanekassen/ds-css/theme", "vitest/globals"]
+    "tsBuildInfoFile": "node_modules/.cache/tsc/tests.tsbuildinfo",
+    "types": ["@lanekassen/ds-css/theme"]
   },
   "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "react-types.d.ts"],
   "references": [{ "path": "tsconfig.lib.json" }]

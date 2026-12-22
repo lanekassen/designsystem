@@ -45,7 +45,7 @@
     "@types/react": "catalog:",
     "svgo": "catalog:",
     "tsdown": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:ts7"
   },
   "peerDependencies": {
     "react": "^19.0.0"

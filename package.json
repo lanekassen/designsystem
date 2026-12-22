@@ -19,6 +19,7 @@
     "@biomejs/biome": "catalog:",
     "@changesets/cli": "catalog:",
     "@changesets/config": "catalog:",
+    "@typescript/native": "catalog:",
     "typescript": "catalog:"
   }
 }

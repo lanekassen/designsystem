@@ -1,8 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "../../",
-    "outDir": ".typescript-cache",
+    "tsBuildInfoFile": "node_modules/.cache/tsc/stories.tsbuildinfo",
     "paths": {
       "@lanekassen/ds-react": ["./src/index.ts"]
     },
