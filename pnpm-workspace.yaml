@@ -10,6 +10,11 @@ minimumReleaseAge: 4320
 catalogMode: strict
 cleanupUnusedCatalogs: true
 
+# TODO: Drop TypeScript 6 once both are resolved: set `catalog.typescript` to `^7`, then
+# remove `@typescript/native` and the `ts7` catalog.
+# - TypeDoc supports TypeScript 7: https://github.com/TypeStrong/typedoc/issues/3098
+# - We're on Storybook 11, whose docgen server reads types with TypeScript 7.1+
+#   (replaces react-docgen-typescript, which needs the TypeScript 6 API)
 catalogs:
   ts7:
     typescript: ^7.1.2
