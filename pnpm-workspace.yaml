@@ -9,6 +9,11 @@ minimumReleaseAge: 4320
 
 catalogMode: strict
 cleanupUnusedCatalogs: true
+
+catalogs:
+  ts7:
+    typescript: ^7.1.2
+
 catalog:
   "@biomejs/biome": 2.5.14
   "@changesets/cli": ^3.2.0
@@ -29,8 +34,9 @@ catalog:
   "@svgr/core": ^8.1.0
   '@tanstack/react-form': ^1.33.6
   '@tanstack/react-table': ^9.3.1
-  "@tsdown/css": ^0.22.14
+  "@tsdown/css": ^0.23.11
   '@types/node': ^24.19.5
+  "@typescript/native": npm:typescript@^7.1.2
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
   "@u-elements/u-progress": ^1.1.1
@@ -46,10 +52,10 @@ catalog:
   remark-gfm: ^4.0.1
   storybook: ^10.6.11
   svgo: ^4.1.0
-  tsdown: ^0.22.14
+  tsdown: ^0.23.11
   typedoc: ^0.28.20
   typedoc-plugin-markdown: ^4.14.1
-  typescript: ^6.0.3
+  typescript: npm:@typescript/typescript6@^6.0.2
   vite: ^8.4.4
   vitest: ^4.1.12
   vitest-browser-react: ^2.3.0

@@ -8,7 +8,11 @@ export default defineConfig({
     utils: "src/utils/index.ts",
   },
   dts: {
-    build: true,
+    // Remove once `typescript` is no longer aliased to TypeScript 6
+    generator: "tsgo",
+    tsgo: { moduleUrl: import.meta.resolve("@typescript/native") },
   },
+  tsconfig: "tsconfig.lib.json",
+  sourcemap: true,
   unbundle: true,
 });
